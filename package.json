@@ -6,8 +6,10 @@
 	},
 	"scripts": {
 		"test": "node --strip-types --test test/*.test.ts",
-		"format": "biome format --write . && dprint fmt && textlint --fix \"**/*.md\"",
-		"check": "biome check --write . && dprint check",
+		"format": "oxfmt",
+		"lint": "oxlint",
+		"check": "oxfmt && oxlint --fix",
+		"lint-ts": "tsc --noEmit",
 		"bootstrap": ". ./.env && cdk bootstrap",
 		"list": "cdk list",
 		"synth": "cdk synth",
